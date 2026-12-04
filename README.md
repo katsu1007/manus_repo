@@ -8,6 +8,10 @@
 - `src/symbol-inventory.d.ts`: 型定義。
 - `src/symbol-features.js`: 1つのシンボルの特徴（短辺・長辺・弧の割合・閉じているか・内側に閉じた形があるか・仕切り線の数）を測る。
 - `test/symbol-inventory.test.js`: 部屋ごとのまとめ、種類の統合、文字ルール、上限のテスト。
+- `src/core/`: 依存なしのDXFリーダー、ジオメトリ正規化、閉領域探索、部屋候補、線の役割分類、文字の再構成。
+- `test/core-smoke.test.js`: 最小のDXFから四角い部屋を1つ見つけるテスト。
+
+`src/core/` はブラウザでも動く純粋なJavaScriptで、Node.jsのAPIやDOMは使いません。DXFのLINE/CIRCLE/ARC/LWPOLYLINE/TEXT/MTEXT/INSERTの基礎を読み、閉領域の候補を返します。意味の確定や正解ラベルではありません。
 
 ## 使い方
 
